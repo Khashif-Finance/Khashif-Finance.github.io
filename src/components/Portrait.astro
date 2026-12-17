@@ -3,25 +3,39 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { siteMeta } from '../data/profile';
 
-const candidates = ['profile.jpg', 'profile.jpeg', 'profile.png', 'profile.webp'];
 const imageDir = path.join(process.cwd(), 'public', 'images');
-const foundFile = candidates.find((file) => fs.existsSync(path.join(imageDir, file)));
+const hasWebp = fs.existsSync(path.join(imageDir, 'profile.webp'));
+const fallbackCandidates = ['profile.jpg', 'profile.jpeg', 'profile.png'];
+const foundFallback = fallbackCandidates.find((file) => fs.existsSync(path.join(imageDir, file)));
 ---
 
-<div class="portrait-frame">
+<figure class="portrait-figure">
+  <div class="portrait-frame">
+    {
+      foundFallback || hasWebp ? (
+        <picture>
+          {hasWebp && <source srcset="/images/profile.webp" type="image/webp" />}
+          <img
+            src={`/images/${foundFallback || 'profile.webp'}`}
+            alt={`${siteMeta.name} at Gallup Headquarters during the YSALI Fellowship in Omaha, Nebraska`}
+            class="portrait-img"
+            width="1000"
+            height="1000"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
+      ) : (
+        <div class="portrait-monogram" role="img" aria-label={`${siteMeta.name} monogram`}>
+          <span class="portrait-initials">{siteMeta.initials}</span>
+          <span class="portrait-caption">{siteMeta.location}</span>
+        </div>
+      )
+    }
+  </div>
   {
-    foundFile ? (
-      <img
-        src={`/images/${foundFile}`}
-        alt={`Portrait of ${siteMeta.name}`}
-        class="portrait-img"
-        loading="eager"
-      />
-    ) : (
-      <div class="portrait-monogram" role="img" aria-label={`${siteMeta.name} monogram`}>
-        <span class="portrait-initials">{siteMeta.initials}</span>
-        <span class="portrait-caption">{siteMeta.location}</span>
-      </div>
+    (foundFallback || hasWebp) && (
+      <figcaption class="portrait-figcap">YSALI Fellowship · Omaha, Nebraska</figcaption>
     )
   }
-</div>
+</figure>

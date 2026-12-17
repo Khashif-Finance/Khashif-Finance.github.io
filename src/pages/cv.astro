@@ -9,6 +9,7 @@ import {
   fellowshipsAndQualifications,
   languages,
   links,
+  openSourceProjects,
   researchInterests,
   siteMeta,
   skills,
@@ -33,12 +34,13 @@ const papers = (await getCollection('research')).sort(
           <span class="eyebrow">Academic CV</span>
           <h1>Curriculum Vitae</h1>
           <p class="lead">
-            Structured academic CV for PhD and research applications. Optimized for direct web
-            reading and clean PDF printing.
+            Structured academic CV for PhD and research applications. Download the PDF or print
+            directly from your browser.
           </p>
         </div>
         <div class="btn-row">
           <CvDownloadButton variant="primary" onCvPage={true} />
+          <button type="button" class="btn" onclick="window.print()">Print Page</button>
           <a href={`mailto:${links.email}`} class="btn">Contact via Email</a>
         </div>
       </div>
@@ -50,14 +52,28 @@ const papers = (await getCollection('research')).sort(
       <article class="cv-sheet">
         <div class="cv-header">
           <div>
-            <h2 style="font-size: 2rem; margin-bottom: 0.25rem;">{siteMeta.name}</h2>
-            <p class="muted" style="margin-bottom: 0;">
+            <h2 style="font-size: 2rem; margin-bottom: 0.3rem;">{siteMeta.name}</h2>
+            <p class="muted" style="margin-bottom: 0; font-size: 0.94rem;">
               {siteMeta.location} ·{' '}
               <a href={`mailto:${links.email}`}>{links.email}</a> ·{' '}
-              <a href={links.linkedin} target="_blank" rel="noopener noreferrer">
-                linkedin.com/in/khashifsarfraz
+              <a href={siteMeta.url}>{siteMeta.domain}</a>
+            </p>
+            <p class="muted" style="margin-bottom: 0; margin-top: 0.25rem; font-size: 0.9rem;">
+              <a href={links.googleScholar} target="_blank" rel="noopener noreferrer">
+                Google Scholar
               </a>{' '}
-              · <a href={siteMeta.url}>{siteMeta.domain}</a>
+              ·{' '}
+              <a href={links.ssrnAuthor} target="_blank" rel="noopener noreferrer">
+                SSRN Author
+              </a>{' '}
+              ·{' '}
+              <a href={links.github} target="_blank" rel="noopener noreferrer">
+                GitHub (Khashif-Finance)
+              </a>{' '}
+              ·{' '}
+              <a href={links.linkedin} target="_blank" rel="noopener noreferrer">
+                LinkedIn
+              </a>
             </p>
           </div>
         </div>
@@ -85,6 +101,9 @@ const papers = (await getCollection('research')).sort(
                   {edu.highlights.map((h) => (
                     <li>{h}</li>
                   ))}
+                  <li>
+                    <strong>Relevant Coursework:</strong> {edu.coursework.join(', ')}
+                  </li>
                 </ul>
               </div>
             ))
@@ -176,7 +195,7 @@ const papers = (await getCollection('research')).sort(
         </section>
 
         <section class="cv-section">
-          <h3 class="cv-section-title">Applied Technical Projects</h3>
+          <h3 class="cv-section-title">Applied &amp; Open-Source Projects</h3>
           {
             appliedProjects.map((project) => (
               <div class="cv-item">
@@ -189,6 +208,21 @@ const papers = (await getCollection('research')).sort(
                 <div class="cv-item-sub">{project.status}</div>
                 <ul class="clean-list">
                   <li>{project.summary}</li>
+                </ul>
+              </div>
+            ))
+          }
+          {
+            openSourceProjects.map((repo) => (
+              <div class="cv-item">
+                <div class="cv-item-top">
+                  <span class="cv-item-title">
+                    {repo.name} — {repo.tagline}
+                  </span>
+                  <span class="entry-period">Open Source</span>
+                </div>
+                <ul class="clean-list">
+                  <li>{repo.summary}</li>
                 </ul>
               </div>
             ))

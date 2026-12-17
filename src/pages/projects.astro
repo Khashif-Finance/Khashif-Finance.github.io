@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { appliedProjects, links, skills } from '../data/profile';
+import ProfileIcons from '../components/ProfileIcons.astro';
+import { appliedProjects, links, openSourceProjects, skills } from '../data/profile';
 
 const project = appliedProjects[0];
 const dataWorkflow = skills.find((s) => s.category === 'Data & Workflow');
@@ -9,15 +10,15 @@ const software = skills.find((s) => s.category === 'Statistical Software');
 
 <BaseLayout
   title="Projects"
-  description="Applied technical projects and empirical data workflows by Khashif Sarfraz, including Green Sialkot."
+  description="Civic sustainability hub Green Sialkot, open-source financial software on GitHub (OpenKhazana, PSX WordPress Plugin), and econometric workflows by Khashif Sarfraz."
 >
   <header class="page-header">
     <div class="container">
-      <span class="eyebrow">Applied Tools &amp; Empirical Workflows</span>
+      <span class="eyebrow">Civic Initiatives &amp; Financial Software</span>
       <h1>Projects</h1>
       <p class="lead">
-        Applied technical initiatives translating sustainable-finance and export-sector research
-        into practical tooling, alongside structured econometric data pipelines.
+        Independent ESG and green-export infrastructure for Sialkot SMEs alongside open-source
+        financial market tools and reproducible econometric workflows.
       </p>
     </div>
   </header>
@@ -25,24 +26,44 @@ const software = skills.find((s) => s.category === 'Statistical Software');
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <h2>Featured Applied Project</h2>
+        <h2>Flagship Civic &amp; Climate-Finance Hub</h2>
       </div>
 
       <article class="entry-card">
         <div class="entry-head">
           <h3>{project.name}</h3>
-          <span class="tag badge-accent">{project.period} · In Development</span>
+          <span class="tag badge-accent">{project.period} · Open-Access Hub</span>
         </div>
         <p class="entry-org">
           {project.role} · {project.status}
         </p>
 
-        <p class="measure" style="margin-bottom: 1rem;">
+        <p class="measure" style="margin-bottom: 0.9rem;">
           {project.summary}
         </p>
         <p class="measure muted" style="margin-bottom: 1.15rem; font-size: 0.95rem;">
           {project.context}
         </p>
+
+        <div style="margin-bottom: 1rem;">
+          <span class="facts-label" style="display: block; margin-bottom: 0.45rem;">
+            Target Export Clusters
+          </span>
+          <ul class="tag-list" aria-label="Target Sialkot export clusters">
+            {project.targetSectors.map((sector) => <li class="tag badge-accent">{sector}</li>)}
+          </ul>
+        </div>
+
+        <div class="pillar-grid" aria-label="Core initiative pillars">
+          {
+            project.pillars.map((pillar) => (
+              <div class="pillar-card">
+                <h4>{pillar.title}</h4>
+                <p>{pillar.detail}</p>
+              </div>
+            ))
+          }
+        </div>
 
         <ul class="tag-list" style="margin-bottom: 1.25rem;" aria-label="Project focus areas">
           {project.focusAreas.map((area) => <li class="tag">{area}</li>)}
@@ -50,11 +71,52 @@ const software = skills.find((s) => s.category === 'Statistical Software');
 
         <div class="btn-row">
           <a href={project.url} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-            Visit {project.displayUrl} →
+            <ProfileIcons name="globe" size={15} />
+            <span>Visit {project.displayUrl} →</span>
           </a>
           <a href="/research" class="btn">Related Climate Finance Research</a>
         </div>
       </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Open-Source Financial Software</h2>
+        <a href={links.github} target="_blank" rel="noopener noreferrer" class="section-link">
+          <ProfileIcons name="github" size={15} />
+          <span>github.com/Khashif-Finance →</span>
+        </a>
+      </div>
+
+      <div class="card-grid-2">
+        {
+          openSourceProjects.map((repo) => (
+            <article class="entry-card">
+              <span class="eyebrow">{repo.tagline}</span>
+              <h3 style="margin-bottom: 0.55rem;">{repo.name}</h3>
+              <p class="muted" style="font-size: 0.94rem; margin-bottom: 1rem;">
+                {repo.summary}
+              </p>
+              <ul class="tag-list" style="margin-bottom: 1.15rem;" aria-label="Technology stack">
+                {repo.stack.map((tech) => (
+                  <li class="tag">{tech}</li>
+                ))}
+              </ul>
+              <a
+                href={repo.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-sm"
+              >
+                <ProfileIcons name="github" size={14} />
+                <span>View Repository →</span>
+              </a>
+            </article>
+          ))
+        }
+      </div>
     </div>
   </section>
 
@@ -71,7 +133,7 @@ const software = skills.find((s) => s.category === 'Statistical Software');
           <p class="muted" style="font-size: 0.95rem; margin-bottom: 0.9rem;">
             Harmonized multi-decade panels across OECD and developing economies constructed from
             World Development Indicators (WDI), IMF, OECD.Stat, Worldwide Governance Indicators
-            (WGI), and World Uncertainty Index (WUI), maintained with Git and Zotero.
+            (WGI), and World Uncertainty Index (WUI), maintained with Git, LaTeX, and Zotero.
           </p>
           {
             dataWorkflow && (
@@ -90,7 +152,7 @@ const software = skills.find((s) => s.category === 'Statistical Software');
           <p class="muted" style="font-size: 0.95rem; margin-bottom: 0.9rem;">
             Panel estimation, cross-sectional dependence diagnostics, cointegration tests, and
             financial modeling implemented across Stata, R, Python, EViews, SPSS, and Excel.
-            Replication archives will be linked here alongside journal submissions.
+            Replication archives will be linked alongside journal submissions.
           </p>
           {
             software && (
@@ -101,13 +163,9 @@ const software = skills.find((s) => s.category === 'Statistical Software');
               </ul>
             )
           }
-          {
-            links.github && (
-              <a href={links.github} target="_blank" rel="noopener noreferrer" class="section-link">
-                View GitHub repositories →
-              </a>
-            )
-          }
+          <a href={links.github} target="_blank" rel="noopener noreferrer" class="section-link">
+            View GitHub profile →
+          </a>
         </article>
       </div>
     </div>

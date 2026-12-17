@@ -4,11 +4,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Portrait from '../components/Portrait.astro';
 import CvDownloadButton from '../components/CvDownloadButton.astro';
 import PaperCard from '../components/PaperCard.astro';
+import ProfileIcons from '../components/ProfileIcons.astro';
 import {
   appliedProjects,
   bankingExperience,
+  editorialHighlights,
   externalWriting,
-  links,
+  getAcademicProfileLinks,
+  openSourceProjects,
   researchInterests,
   siteMeta,
 } from '../data/profile';
@@ -23,7 +26,9 @@ const allNotes = (await getCollection('writing'))
 
 const latestNote = allNotes[0];
 const leadProject = appliedProjects[0];
+const leadOpenSource = openSourceProjects[0];
 const currentRole = bankingExperience[0];
+const academicLinks = getAcademicProfileLinks();
 ---
 
 <BaseLayout
@@ -53,11 +58,26 @@ const currentRole = bankingExperience[0];
         <div class="btn-row">
           <a href="/research" class="btn btn-primary">View Working Papers</a>
           <CvDownloadButton variant="secondary" />
-          <a href={`mailto:${links.email}`} class="btn">Email</a>
-          <a href={links.linkedin} target="_blank" rel="noopener noreferrer" class="btn">
-            LinkedIn
-          </a>
+          <a href="/projects" class="btn">Projects &amp; Code</a>
         </div>
+
+        <ul class="profile-bar" aria-label="Academic and professional profiles">
+          {
+            academicLinks.map((item) => (
+              <li>
+                <a
+                  href={item.url}
+                  target={item.url.startsWith('mailto:') ? undefined : '_blank'}
+                  rel={item.url.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+                  class="profile-pill"
+                >
+                  <ProfileIcons name={item.icon} size={14} />
+                  <span>{item.label}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
       </div>
 
       <aside class="hero-sidebar" aria-label="Quick profile details">
@@ -78,11 +98,26 @@ const currentRole = bankingExperience[0];
             </li>
             <li>
               <span class="facts-label">Econometric Stack</span>
-              <span>Stata · R · Python · EViews</span>
+              <span>Stata · R · Python · EViews · LaTeX</span>
             </li>
           </ul>
         </div>
       </aside>
+    </div>
+  </section>
+
+  <section class="metrics-strip" aria-label="Profile highlights">
+    <div class="container">
+      <div class="metrics-grid">
+        {
+          editorialHighlights.map((item) => (
+            <div class="metric-item">
+              <span class="metric-value">{item.value}</span>
+              <span class="metric-label">{item.label}</span>
+            </div>
+          ))
+        }
+      </div>
     </div>
   </section>
 
@@ -110,7 +145,7 @@ const currentRole = bankingExperience[0];
     <div class="container">
       <div class="section-head">
         <h2>Working Papers</h2>
-        <a href="/research" class="section-link">Full research page →</a>
+        <a href="/research" class="section-link">Filter papers &amp; methods →</a>
       </div>
 
       <div class="stack">
@@ -122,34 +157,42 @@ const currentRole = bankingExperience[0];
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <h2>Practice &amp; Applied Work</h2>
-        <a href="/experience" class="section-link">Experience &amp; teaching →</a>
+        <h2>Civic Initiatives &amp; Open-Source Finance</h2>
+        <a href="/projects" class="section-link">All projects &amp; banking →</a>
       </div>
 
       <div class="card-grid-2">
         <article class="card">
-          <span class="eyebrow">Commercial Banking &amp; Teaching</span>
-          <h3 style="margin-bottom: 0.55rem;">Credit Appraisal &amp; Financial Intermediation</h3>
-          <p class="muted" style="font-size: 0.95rem;">
-            Commercial asset underwriting at Habib Bank Limited (HBL) and commercial/SME credit
-            structuring at Faysal Bank Limited (including managing a 30% unit portfolio allocation
-            contributing to 173% YoY asset growth), alongside undergraduate teaching at Government
-            Murray Graduate College.
-          </p>
-          <a href="/experience" class="section-link" style="margin-top: 0.45rem;">
-            Explore experience →
-          </a>
-        </article>
-
-        <article class="card">
-          <span class="eyebrow">Applied Technical Project</span>
-          <h3 style="margin-bottom: 0.55rem;">{leadProject.name} ({leadProject.displayUrl})</h3>
+          <span class="eyebrow">ESG &amp; Green Export Hub</span>
+          <h3 style="margin-bottom: 0.55rem;">{leadProject.name}</h3>
           <p class="muted" style="font-size: 0.95rem;">
             {leadProject.summary}
           </p>
-          <a href="/projects" class="section-link" style="margin-top: 0.45rem;">
-            Project details →
-          </a>
+          <div class="btn-row" style="margin-top: 0.9rem;">
+            <a href={leadProject.url} target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+              Visit {leadProject.displayUrl} →
+            </a>
+            <a href="/projects" class="section-link">Hub details →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="eyebrow">Open-Source Financial Software</span>
+          <h3 style="margin-bottom: 0.55rem;">{leadOpenSource.name}</h3>
+          <p class="muted" style="font-size: 0.95rem;">
+            {leadOpenSource.summary}
+          </p>
+          <div class="btn-row" style="margin-top: 0.9rem;">
+            <a
+              href={leadOpenSource.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-sm"
+            >
+              View on GitHub →
+            </a>
+            <a href="/experience" class="section-link">Banking &amp; teaching →</a>
+          </div>
         </article>
       </div>
     </div>

@@ -1,6 +1,15 @@
 ---
-import { getOptionalAcademicLinks, links, siteMeta } from '../data/profile';
+import ProfileIcons from './ProfileIcons.astro';
+import {
+  getAcademicProfileLinks,
+  getOptionalAcademicLinks,
+  getSocialLinks,
+  links,
+  siteMeta,
+} from '../data/profile';
 
+const academicLinks = getAcademicProfileLinks();
+const socialLinks = getSocialLinks();
 const optionalLinks = getOptionalAcademicLinks();
 const year = new Date().getFullYear();
 ---
@@ -16,28 +25,59 @@ const year = new Date().getFullYear();
       </p>
     </div>
 
-    <ul class="footer-links" aria-label="Profile links">
-      <li>
-        <a href={`mailto:${links.email}`}>Email</a>
-      </li>
-      <li>
-        <a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      </li>
-      <li>
-        <a href={links.ssrnPreprint} target="_blank" rel="noopener noreferrer">SSRN Preprint</a>
-      </li>
-      <li>
-        <a href={links.greensialkot} target="_blank" rel="noopener noreferrer">Green Sialkot</a>
-      </li>
-      {
-        optionalLinks.map((item) => (
+    <div class="footer-groups">
+      <div>
+        <span class="footer-group-label">Academic &amp; Professional</span>
+        <ul class="footer-links" aria-label="Academic and professional links">
+          {
+            academicLinks.map((item) => (
+              <li>
+                <a
+                  href={item.url}
+                  target={item.url.startsWith('mailto:') ? undefined : '_blank'}
+                  rel={item.url.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+                >
+                  <ProfileIcons name={item.icon} size={14} />
+                  <span>{item.label}</span>
+                </a>
+              </li>
+            ))
+          }
           <li>
-            <a href={item.url} target="_blank" rel="noopener noreferrer">
-              {item.label}
+            <a href={links.greensialkot} target="_blank" rel="noopener noreferrer">
+              <ProfileIcons name="globe" size={14} />
+              <span>Green Sialkot</span>
             </a>
           </li>
-        ))
+          {
+            optionalLinks.map((item) => (
+              <li>
+                <a href={item.url} target="_blank" rel="noopener noreferrer">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      {
+        socialLinks.length > 0 && (
+          <div>
+            <span class="footer-group-label">Social</span>
+            <ul class="footer-links" aria-label="Social links">
+              {socialLinks.map((item) => (
+                <li>
+                  <a href={item.url} target="_blank" rel="noopener noreferrer">
+                    <ProfileIcons name={item.icon} size={14} />
+                    <span>{item.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
       }
-    </ul>
+    </div>
   </div>
 </footer>

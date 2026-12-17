@@ -15,50 +15,26 @@ npm run preview  # Preview the production build locally
 
 ---
 
-## Day-1 Checklist (Optional Upgrades)
+## Site Structure & Customization
 
-The site works out of the box with zero broken links. Whenever you are ready to add personal assets or extra academic links:
-
-1. **Add Your Portrait Photo**
-   - Drop your portrait image into `public/images/profile.jpg` (also supports `.jpeg`, `.png`, or `.webp`).
-   - Recommended size: `600×750` (4:5 portrait) or `600×600` square, under 300 KB.
-   - Until added, the homepage renders a clean `KS` editorial monogram frame.
-
-2. **Add Your Downloadable CV PDF**
-   - Drop your PDF into `public/cv/Khashif-Sarfraz-CV.pdf`.
-   - Once present and rebuilt, the CV button automatically becomes a direct PDF download link. Until then, it provides a clean print-to-PDF action on `/cv`.
-
-3. **Enable Additional Academic Profiles & Direct LinkedIn Post URLs**
-   - Open `src/data/profile.ts` and fill in `github`, `orcid`, `googleScholar`, `ssrnAuthor`, or `x` inside `links`. Any non-empty URL appears automatically in the site footer and Projects page.
-   - In `externalWriting` inside `src/data/profile.ts`, you can replace the LinkedIn activity URLs with direct permalinks to your YSALI article and SBP Open Banking post.
-
----
-
-## Adding Content
-
-- **Working Papers:** Add or edit Markdown files in `src/content/research/`. Each paper supports `order`, `title`, `year`, `status`, `sample`, `framework`, `methods`, `doi`, `ssrnUrl`, `thesisNote`, `abstract`, and `bibtex`.
-- **Writing & Notes:** Add new `.md` files in `src/content/writing/` with `title`, `date`, `summary`, `tags`, and `readingTime`. They appear automatically at `/writing/<filename>`.
+- **Profile, Links, Experience & Projects:** Managed from [src/data/profile.ts](src/data/profile.ts) — includes Google Scholar, SSRN Author, GitHub (`Khashif-Finance`), LinkedIn, Green Sialkot (`greensialkot.com`), open-source repositories (`OpenKhazana`, `PSX-Stock-Prices-WordPress-Plugin`), and footer social links.
+- **Portrait Photo:** Served from `public/images/profile.webp` and `public/images/profile.jpg` in [Portrait.astro](src/components/Portrait.astro).
+- **Downloadable CV PDF:** Served from `public/cv/CV_Khashif_Sarfraz.pdf` via [CvDownloadButton.astro](src/components/CvDownloadButton.astro).
+- **Working Papers:** Markdown entries in `src/content/research/` supporting `order`, `title`, `year`, `status`, `sample`, `framework`, `methods`, `topics`, `doi`, `ssrnUrl`, `thesisNote`, `abstract`, and `bibtex`.
+- **Writing & Notes:** Markdown essays in `src/content/writing/` published automatically at `/writing/<filename>`.
 
 ---
 
 ## Deploying to GitHub Pages (`khashif.me`)
 
-This repository includes `.github/workflows/deploy.yml` and `public/CNAME` (`khashif.me`).
+This repository includes `.github/workflows/deploy.yml`, `CNAME`, and `public/CNAME` (`khashif.me`).
 
-1. **Push to GitHub**
-   ```bash
-   git add .
-   git commit -m "Initial khashif.me academic site"
-   git remote add origin https://github.com/<your-username>/<your-repo>.git
-   git push -u origin main
-   ```
-
-2. **Enable GitHub Pages via GitHub Actions**
+1. **Enable GitHub Pages via GitHub Actions**
    - In your GitHub repository: **Settings → Pages → Build and deployment → Source → GitHub Actions**.
-   - The workflow builds and deploys automatically on every push to `main`.
+   - Every push to `main` builds and deploys automatically.
 
-3. **Configure DNS for `khashif.me`**
-   At your domain registrar, configure DNS records for the apex domain (`khashif.me`) and `www`:
+2. **Configure DNS for `khashif.me`**
+   At your domain registrar, point the apex domain (`khashif.me`) and `www`:
 
    | Type  | Host / Name | Value |
    | ----- | ----------- | ----- |
@@ -66,8 +42,8 @@ This repository includes `.github/workflows/deploy.yml` and `public/CNAME` (`kha
    | A     | `@`         | `185.199.109.153` |
    | A     | `@`         | `185.199.110.153` |
    | A     | `@`         | `185.199.111.153` |
-   | CNAME | `www`       | `<your-username>.github.io` |
+   | CNAME | `www`       | `Khashif-Finance.github.io` |
 
-4. **Set Custom Domain & Enforce HTTPS**
+3. **Custom Domain & HTTPS**
    - In **Settings → Pages → Custom domain**, enter `khashif.me` and save.
-   - Once DNS propagates and TLS certificate provisioning completes, check **Enforce HTTPS**.
+   - Once DNS propagates and TLS certificate provisioning completes, enable **Enforce HTTPS**.

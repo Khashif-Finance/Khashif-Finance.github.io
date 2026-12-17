@@ -10,6 +10,10 @@ methods:
   - "FMOLS"
   - "CADF / CIPS Unit-Root"
   - "Westerlund Cointegration"
+topics:
+  - "Green Finance"
+  - "Policy & Governance"
+  - "Top Emitters"
 doi: "10.2139/ssrn.7181198"
 ssrnUrl: "https://doi.org/10.2139/ssrn.7181198"
 thesisNote: "MS Thesis, University of Sialkot (Grade: A+; Supervisor: Dr. Shamim Akhtar)"

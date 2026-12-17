@@ -12,6 +12,7 @@ const research = defineCollection({
     sample: z.string(),
     framework: z.string().optional(),
     methods: z.array(z.string()),
+    topics: z.array(z.string()).default([]),
     doi: z.string().optional(),
     ssrnUrl: z.string().url().optional(),
     pdfUrl: z.string().optional(),

@@ -51,42 +51,46 @@ function isActive(href: string): boolean {
         aria-label="Toggle color theme"
         title="Toggle light/dark theme"
       >
-        <svg
-          class="icon-moon"
-          width="17"
-          height="17"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-        </svg>
-        <svg
-          class="icon-sun"
-          width="17"
-          height="17"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="12" r="4"></circle>
-          <path d="M12 2v2"></path>
-          <path d="M12 20v2"></path>
-          <path d="m4.93 4.93 1.41 1.41"></path>
-          <path d="m17.66 17.66 1.41 1.41"></path>
-          <path d="M2 12h2"></path>
-          <path d="M20 12h2"></path>
-          <path d="m6.34 17.66-1.41 1.41"></path>
-          <path d="m19.07 4.93-1.41 1.41"></path>
-        </svg>
+        <span class="theme-opt-dark">
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <span class="sr-only">Switch to dark theme</span>
+        </span>
+        <span class="theme-opt-light">
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <span class="sr-only">Switch to light theme</span>
+        </span>
       </button>
 
       <button
@@ -119,17 +123,51 @@ function isActive(href: string): boolean {
 
 <script is:inline>
   (function () {
+    function getSystemScheme() {
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light';
+    }
+
+    function applyScheme(storedValue) {
+      var meta = document.querySelector('meta[name="color-scheme"]');
+      if (storedValue === 'light' || storedValue === 'dark') {
+        if (meta) meta.setAttribute('content', storedValue);
+        document.documentElement.setAttribute('data-theme', storedValue);
+      } else {
+        if (meta) meta.setAttribute('content', 'light dark');
+        document.documentElement.removeAttribute('data-theme');
+      }
+    }
+
     var themeBtn = document.getElementById('theme-toggle');
     if (themeBtn) {
       themeBtn.addEventListener('click', function () {
-        var current = document.documentElement.getAttribute('data-theme') || 'light';
-        var next = current === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', next);
+        var explicit = document.documentElement.getAttribute('data-theme');
+        var rendered = explicit === 'light' || explicit === 'dark' ? explicit : getSystemScheme();
+        var target = rendered === 'dark' ? 'light' : 'dark';
+        var sys = getSystemScheme();
+
         try {
-          localStorage.setItem('theme', next);
-        } catch (e) {}
+          localStorage.removeItem('theme');
+          if (target === sys) {
+            localStorage.removeItem('color-scheme');
+            applyScheme(null);
+          } else {
+            localStorage.setItem('color-scheme', target);
+            applyScheme(target);
+          }
+        } catch (e) {
+          applyScheme(target === sys ? null : target);
+        }
       });
     }
+
+    window.addEventListener('storage', function (event) {
+      if (event.key === 'color-scheme') {
+        applyScheme(event.newValue);
+      }
+    });
 
     var menuBtn = document.getElementById('menu-toggle');
     var navList = document.getElementById('primary-nav');

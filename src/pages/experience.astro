@@ -10,7 +10,7 @@ import {
 
 <BaseLayout
   title="Experience & Teaching"
-  description="Commercial banking, credit underwriting, university teaching, and policy fellowship experience of Khashif Sarfraz."
+  description="Commercial banking, credit underwriting, university teaching, coursework, and policy fellowship experience of Khashif Sarfraz."
 >
   <header class="page-header">
     <div class="container">
@@ -30,35 +30,38 @@ import {
         <h2>Commercial &amp; Corporate Banking</h2>
       </div>
 
-      <div class="stack">
+      <div class="timeline">
         {
           bankingExperience.map((exp) => (
-            <article class="entry-card">
-              <div class="entry-head">
-                <h3>{exp.role}</h3>
-                <span class="entry-period">{exp.period}</span>
-              </div>
-              <p class="entry-org">
-                {exp.organization}
-                {exp.division ? ` — ${exp.division}` : ''} · {exp.location}
-              </p>
-
-              {exp.subRoles && exp.subRoles.length > 0 && (
-                <div class="subrole-list">
-                  {exp.subRoles.map((sub) => (
-                    <span>
-                      <strong>{sub.title}</strong> ({sub.period})
-                    </span>
-                  ))}
+            <div class="timeline-item">
+              <span class="timeline-dot" aria-hidden="true" />
+              <article class="entry-card">
+                <div class="entry-head">
+                  <h3>{exp.role}</h3>
+                  <span class="entry-period">{exp.period}</span>
                 </div>
-              )}
+                <p class="entry-org">
+                  {exp.organization}
+                  {exp.division ? ` — ${exp.division}` : ''} · {exp.location}
+                </p>
 
-              <ul class="clean-list">
-                {exp.bullets.map((bullet) => (
-                  <li>{bullet}</li>
-                ))}
-              </ul>
-            </article>
+                {exp.subRoles && exp.subRoles.length > 0 && (
+                  <div class="subrole-list">
+                    {exp.subRoles.map((sub) => (
+                      <span>
+                        <strong>{sub.title}</strong> ({sub.period})
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                <ul class="clean-list">
+                  {exp.bullets.map((bullet) => (
+                    <li>{bullet}</li>
+                  ))}
+                </ul>
+              </article>
+            </div>
           ))
         }
       </div>
@@ -71,23 +74,26 @@ import {
         <h2>Academic Teaching</h2>
       </div>
 
-      <div class="stack">
+      <div class="timeline">
         {
           teachingExperience.map((teach) => (
-            <article class="entry-card">
-              <div class="entry-head">
-                <h3>{teach.role}</h3>
-                <span class="entry-period">{teach.period}</span>
-              </div>
-              <p class="entry-org">
-                {teach.organization} · {teach.location}
-              </p>
-              <ul class="clean-list">
-                {teach.bullets.map((bullet) => (
-                  <li>{bullet}</li>
-                ))}
-              </ul>
-            </article>
+            <div class="timeline-item">
+              <span class="timeline-dot" aria-hidden="true" />
+              <article class="entry-card">
+                <div class="entry-head">
+                  <h3>{teach.role}</h3>
+                  <span class="entry-period">{teach.period}</span>
+                </div>
+                <p class="entry-org">
+                  {teach.organization} · {teach.location}
+                </p>
+                <ul class="clean-list">
+                  {teach.bullets.map((bullet) => (
+                    <li>{bullet}</li>
+                  ))}
+                </ul>
+              </article>
+            </div>
           ))
         }
       </div>
@@ -122,7 +128,7 @@ import {
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <h2>Academic Training</h2>
+        <h2>Academic Training &amp; Coursework</h2>
         <a href="/cv" class="section-link">Full CV →</a>
       </div>
 
@@ -137,9 +143,17 @@ import {
               <p class="entry-org">
                 {edu.institution}, {edu.location} · CGPA: {edu.cgpa}
               </p>
-              <ul class="clean-list">
+              <ul class="clean-list" style="margin-bottom: 1rem;">
                 {edu.highlights.map((h) => (
                   <li>{h}</li>
+                ))}
+              </ul>
+              <span class="facts-label" style="display: block; margin-bottom: 0.45rem;">
+                Relevant Coursework
+              </span>
+              <ul class="tag-list">
+                {edu.coursework.map((course) => (
+                  <li class="tag">{course}</li>
                 ))}
               </ul>
             </article>

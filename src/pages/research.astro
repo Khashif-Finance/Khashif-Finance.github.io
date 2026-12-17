@@ -2,26 +2,73 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PaperCard from '../components/PaperCard.astro';
-import { links, researchInterests, skills } from '../data/profile';
+import ProfileIcons from '../components/ProfileIcons.astro';
+import { links, researchInterests, skills, workInProgress } from '../data/profile';
 
 const papers = (await getCollection('research')).sort(
   (a, b) => a.data.order - b.data.order
 );
+
+const filterTopics = [
+  'All',
+  'Renewable Energy',
+  'Green Finance',
+  'Policy & Governance',
+  'OECD',
+  'Developing Economies',
+];
 ---
 
 <BaseLayout
   title="Research"
-  description="Working papers, Master's thesis, research interests, and panel econometric toolkit of Khashif Sarfraz."
+  description="Working papers, work in progress, Master's thesis, research interests, and panel econometric toolkit of Khashif Sarfraz."
 >
   <header class="page-header">
     <div class="container">
       <span class="eyebrow">Research Portfolio</span>
       <h1>Research</h1>
       <p class="lead">
-        Empirical research in sustainable and climate finance, financial intermediation,
-        environmental and energy economics, and institutional governance across OECD and developing
+        Empirical research in financial economics, sustainable and climate finance, banking and
+        credit allocation, and environmental and energy economics across OECD and developing
         economies.
       </p>
+
+      <ul class="profile-bar" aria-label="Research profiles">
+        <li>
+          <a
+            href={links.googleScholar}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="profile-pill"
+          >
+            <ProfileIcons name="scholar" size={14} />
+            <span>Google Scholar</span>
+          </a>
+        </li>
+        <li>
+          <a href={links.ssrnAuthor} target="_blank" rel="noopener noreferrer" class="profile-pill">
+            <ProfileIcons name="ssrn" size={14} />
+            <span>SSRN Author Page</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href={links.ssrnPreprint}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="profile-pill"
+          >
+            <ProfileIcons name="ssrn" size={14} />
+            <span>Preprint DOI</span>
+          </a>
+        </li>
+        <li>
+          <a href={links.github} target="_blank" rel="noopener noreferrer" class="profile-pill">
+            <ProfileIcons name="github" size={14} />
+            <span>GitHub</span>
+          </a>
+        </li>
+      </ul>
     </div>
   </header>
 
@@ -29,13 +76,65 @@ const papers = (await getCollection('research')).sort(
     <div class="container">
       <div class="section-head">
         <h2>Working Papers</h2>
-        <a href={links.ssrnPreprint} target="_blank" rel="noopener noreferrer" class="section-link">
-          SSRN Preprint (DOI) →
+        <a href={links.ssrnAuthor} target="_blank" rel="noopener noreferrer" class="section-link">
+          SSRN Author Profile →
         </a>
       </div>
 
-      <div class="stack">
+      <div class="filter-toolbar">
+        <div class="filter-bar" role="group" aria-label="Filter working papers by theme">
+          {
+            filterTopics.map((topic, index) => (
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter={topic}
+                aria-pressed={index === 0 ? 'true' : 'false'}
+              >
+                {topic === 'All' ? `All (${papers.length})` : topic}
+              </button>
+            ))
+          }
+        </div>
+        <span id="paper-filter-count" class="filter-count" aria-live="polite">
+          Showing {papers.length} of {papers.length} working papers
+        </span>
+      </div>
+
+      <div id="papers-list" class="stack">
         {papers.map((paper, idx) => <PaperCard paper={paper} openAbstract={idx === 0} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Work in Progress</h2>
+      </div>
+
+      <div class="stack">
+        {
+          workInProgress.map((item) => (
+            <article class="paper-card">
+              <div class="paper-meta">
+                <span class="tag badge-accent">
+                  {item.status} · {item.year}
+                </span>
+                <span>{item.framework}</span>
+              </div>
+              <h3 class="paper-title">{item.title}</h3>
+              <p class="measure muted" style="font-size: 0.95rem; margin-bottom: 0.9rem;">
+                {item.summary}
+              </p>
+              <ul class="tag-list" aria-label="Empirical data sources">
+                {item.dataSources.map((src) => (
+                  <li class="tag">{src}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
       </div>
     </div>
   </section>
@@ -125,3 +224,39 @@ const papers = (await getCollection('research')).sort(
     </div>
   </section>
 </BaseLayout>
+
+<script is:inline>
+  (function () {
+    var buttons = document.querySelectorAll('.filter-btn');
+    var cards = document.querySelectorAll('#papers-list .paper-card');
+    var countEl = document.getElementById('paper-filter-count');
+    if (!buttons.length || !cards.length) return;
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var selected = btn.getAttribute('data-filter') || 'All';
+        buttons.forEach(function (b) {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+
+        var visible = 0;
+        cards.forEach(function (card) {
+          var raw = card.getAttribute('data-topics') || '';
+          var topics = raw ? raw.split('|') : [];
+          var match = selected === 'All' || topics.indexOf(selected) !== -1;
+          if (match) {
+            card.removeAttribute('hidden');
+            visible++;
+          } else {
+            card.setAttribute('hidden', '');
+          }
+        });
+
+        if (countEl) {
+          countEl.textContent =
+            'Showing ' + visible + ' of ' + cards.length + ' working papers';
+        }
+      });
+    });
+  })();
+</script>

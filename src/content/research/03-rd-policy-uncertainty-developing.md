@@ -9,6 +9,10 @@ methods:
   - "Panel ARDL (Mean Group)"
   - "Cross-Sectional Dependence"
   - "Slope-Heterogeneity Diagnostics"
+topics:
+  - "Renewable Energy"
+  - "Policy & Governance"
+  - "Developing Economies"
 abstract: "Investigates dynamic links among renewable energy, economic policy uncertainty, institutional quality, and carbon-growth trajectories across nine developing economies (1990–2023) using Panel ARDL (Mean Group) with cross-sectional dependence and slope-heterogeneity diagnostics."
 bibtex: |
   @unpublished{sarfraz2026uncertainty,

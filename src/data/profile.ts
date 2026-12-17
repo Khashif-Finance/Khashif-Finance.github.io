@@ -3,12 +3,29 @@ export interface ProfileLinks {
   linkedin: string;
   greensialkot: string;
   ssrnPreprint: string;
-  /** Optional external academic profiles: populate any URL below to display it automatically across the site. */
   github: string;
   orcid: string;
   googleScholar: string;
   ssrnAuthor: string;
   x: string;
+  instagram: string;
+  facebook: string;
+}
+
+export type IconKey =
+  | 'scholar'
+  | 'ssrn'
+  | 'github'
+  | 'linkedin'
+  | 'mail'
+  | 'globe'
+  | 'instagram'
+  | 'facebook';
+
+export interface LinkBadge {
+  label: string;
+  url: string;
+  icon: IconKey;
 }
 
 export interface ResearchInterest {
@@ -23,6 +40,7 @@ export interface EducationItem {
   period: string;
   cgpa: string;
   highlights: string[];
+  coursework: string[];
 }
 
 export interface ExperienceItem {
@@ -38,6 +56,23 @@ export interface ExperienceItem {
 export interface SkillGroup {
   category: string;
   items: string[];
+  summary: string;
+}
+
+export interface WorkInProgressItem {
+  title: string;
+  status: string;
+  year: string;
+  framework: string;
+  dataSources: string[];
+  summary: string;
+}
+
+export interface OpenSourceProject {
+  name: string;
+  repoUrl: string;
+  stack: string[];
+  tagline: string;
   summary: string;
 }
 
@@ -62,64 +97,91 @@ export const siteMeta = {
   headline:
     'Researching how financial intermediation, institutional governance, and policy shape the low-carbon transition.',
   doctoralNotice:
-    'Currently seeking funded PhD and research opportunities in Europe in sustainable & climate finance, financial intermediation, corporate finance, environmental & energy economics, and applied empirical economics.',
+    'Currently seeking funded PhD and research opportunities in Europe in financial economics, banking & credit allocation, sustainable & climate finance, environmental & energy economics, and applied econometrics.',
   shortBio:
     'I work at the intersection of commercial banking, sustainable finance, financial intermediation, and applied empirical economics.',
   aboutParagraphs: [
-    'Professionally, I am a Relationship Manager – Commercial Assets at Habib Bank Limited (HBL), where I appraise corporate borrowers, evaluate debt-servicing capacity and capital-expenditure constraints, and manage working-capital and trade-finance portfolios. Previously, I worked in Commercial & SME Banking at Faysal Bank Limited.',
+    'Professionally, I am a Relationship Manager – Commercial Assets at Habib Bank Limited (HBL), where I appraise corporate borrowers, evaluate debt-servicing capacity and capital-expenditure constraints, and manage working-capital and trade-finance portfolios under State Bank of Pakistan (SBP) prudential frameworks. Previously, I worked in Commercial & SME Banking at Faysal Bank Limited.',
     'Alongside commercial banking, my empirical research examines how financial systems, institutional conditions, eco-innovation, and environmental policy govern renewable-energy deployment and carbon trajectories across OECD and developing economies. My Master’s thesis at the University of Sialkot (Grade: A+) investigated green finance, governance, and digitalization across top emitting nations using panel econometric methods.',
-    'I have taught undergraduate courses in Quantitative Business Methods and Financial Management, founded the sustainability prototype Green Sialkot for export-oriented SMEs, and completed the U.S. Department of State’s Young South Asian Leaders Initiative (YSALI) Fellowship in Washington, D.C. and Nebraska.',
+    'I have taught undergraduate courses in Quantitative Business Methods and Financial Management, founded the open-access ESG and green-export hub Green Sialkot, build open-source market intelligence tools on GitHub, and completed the U.S. Department of State’s Young South Asian Leaders Initiative (YSALI) Fellowship in Washington, D.C. and Nebraska.',
   ],
 };
 
 export const links: ProfileLinks = {
   email: 'khashif.finance@gmail.com',
   linkedin: 'https://www.linkedin.com/in/khashifsarfraz',
-  greensialkot: 'https://greensialkot.com',
+  greensialkot: 'https://greensialkot.com/',
   ssrnPreprint: 'https://doi.org/10.2139/ssrn.7181198',
-  // Optional profiles — add your full URLs here to enable them site-wide
-  github: '',
+  github: 'https://github.com/Khashif-Finance',
   orcid: '',
-  googleScholar: '',
-  ssrnAuthor: '',
+  googleScholar: 'https://scholar.google.com/citations?user=dY07m2MAAAAJ&hl=en',
+  ssrnAuthor: 'https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=12511868',
   x: '',
+  instagram: 'https://www.instagram.com/khashif.sarfraz',
+  facebook: 'https://www.facebook.com/profile.php?id=61584812147326',
 };
+
+export function getAcademicProfileLinks(): LinkBadge[] {
+  return [
+    { label: 'Google Scholar', url: links.googleScholar, icon: 'scholar' as const },
+    { label: 'SSRN', url: links.ssrnAuthor, icon: 'ssrn' as const },
+    { label: 'GitHub', url: links.github, icon: 'github' as const },
+    { label: 'LinkedIn', url: links.linkedin, icon: 'linkedin' as const },
+    { label: 'Email', url: `mailto:${links.email}`, icon: 'mail' as const },
+  ].filter((item) => item.url.trim().length > 0);
+}
+
+export function getSocialLinks(): LinkBadge[] {
+  return [
+    { label: 'Instagram', url: links.instagram, icon: 'instagram' as const },
+    { label: 'Facebook', url: links.facebook, icon: 'facebook' as const },
+  ].filter((item) => item.url.trim().length > 0);
+}
 
 export function getOptionalAcademicLinks() {
   return [
-    { label: 'GitHub', url: links.github },
     { label: 'ORCID', url: links.orcid },
-    { label: 'Google Scholar', url: links.googleScholar },
-    { label: 'SSRN Author', url: links.ssrnAuthor },
     { label: 'X / Twitter', url: links.x },
   ].filter((item) => item.url.trim().length > 0);
 }
 
+export const editorialHighlights = [
+  { value: '3 Working Papers', label: 'SSRN & OECD/Developing Panels' },
+  { value: '2+ Years', label: 'Commercial & SME Credit Underwriting' },
+  { value: 'YSALI Fellow', label: 'U.S. Dept. of State (2026)' },
+  { value: '3 Projects', label: 'Green Sialkot & Open-Source Finance' },
+];
+
 export const researchInterests: ResearchInterest[] = [
   {
-    title: 'Sustainable & Climate Finance',
+    title: 'Financial Economics',
     description:
-      'Green credit allocation, transition financing mechanisms, and capital-market alignment with decarbonization targets.',
+      'Asset pricing, tail connectedness across energy and equity markets, and capital allocation under macro-financial uncertainty.',
   },
   {
     title: 'Banking & Credit Allocation',
     description:
-      'Corporate underwriting, working-capital and trade-finance frictions, collateral constraints, and liquidity management in emerging-market banking.',
+      'Corporate underwriting, Export Finance Schemes, Letters of Credit, collateral constraints, and liquidity management in emerging-market banking.',
+  },
+  {
+    title: 'Sustainable & Climate Finance',
+    description:
+      'Green credit allocation, Pakistan Green Taxonomy alignment, transition financing mechanisms, and decarbonization investment.',
+  },
+  {
+    title: 'Applied Panel Econometrics',
+    description:
+      'Dynamic heterogeneous panel estimators (CS-ARDL, PMG-ARDL, AMG, CCEMG, DCCE-MG), cointegration testing, and bootstrap panel causality.',
   },
   {
     title: 'Environmental & Energy Economics',
     description:
-      'Macroeconomic determinants of renewable-energy deployment, energy transition capacity, and industrial emissions trajectories.',
+      'Macroeconomic determinants of renewable-energy deployment, clean-grid finance, and industrial emissions trajectories.',
   },
   {
-    title: 'Climate Policy & Governance',
+    title: 'Financial Regulation & Governance',
     description:
-      'How institutional quality, environmental regulation, and economic policy uncertainty mediate financial and technological transition drivers.',
-  },
-  {
-    title: 'Applied Econometrics',
-    description:
-      'Dynamic heterogeneous panel estimators, cross-sectional dependence diagnostics, cointegration testing, and bootstrap panel causality.',
+      'How institutional quality, SBP prudential frameworks, environmental policy, and open-banking regulation shape financial intermediation.',
   },
 ];
 
@@ -134,6 +196,12 @@ export const education: EducationItem[] = [
       'Master’s Thesis: The Role of Green Finance, Governance, and Digitalization in Achieving Carbon Neutrality among Top Emitting Nations (Grade: A+).',
       'Supervisor: Dr. Shamim Akhtar.',
     ],
+    coursework: [
+      'Advanced International Finance (A+)',
+      'Inferential Statistics (A)',
+      'Advanced Research Methodology (A)',
+      'Econometrics (B+)',
+    ],
   },
   {
     degree: 'Bachelor of Business Administration (Hons.) – Finance',
@@ -143,6 +211,17 @@ export const education: EducationItem[] = [
     cgpa: '3.34 / 4.00',
     highlights: [
       'Core concentration in corporate finance, financial institutions, and quantitative business analysis.',
+    ],
+    coursework: [
+      'Corporate Finance',
+      'International Finance',
+      'Financial Markets & Institutions',
+      'Securities Analysis & Portfolio Management',
+      'Risk Management',
+      'Microeconomics',
+      'Macroeconomics',
+      'Business Mathematics',
+      'Business Statistics',
     ],
   },
 ];
@@ -156,7 +235,7 @@ export const bankingExperience: ExperienceItem[] = [
     period: 'Sep 2026 – Present',
     bullets: [
       'Conduct financial statement, cash-flow, and industry risk appraisals for commercial corporate borrowers to evaluate debt-servicing capacity, capital-expenditure constraints, and credit structure.',
-      'Manage working-capital and trade-finance portfolios, translating quantitative financial indicators and regulatory exposures into formal credit memorandums for risk committees.',
+      'Manage working-capital and trade-finance portfolios under State Bank of Pakistan (SBP) prudential frameworks, translating quantitative financial indicators and regulatory exposures into formal credit memorandums for risk committees.',
     ],
   },
   {
@@ -169,7 +248,7 @@ export const bankingExperience: ExperienceItem[] = [
       { title: 'Relationship Associate – CBSME', period: 'Aug 2024 – Jan 2026' },
     ],
     bullets: [
-      'Performed credit risk analysis and portfolio monitoring for export-oriented manufacturing firms, structuring working-capital and international trade-finance facilities.',
+      'Performed credit risk analysis and portfolio monitoring for export-oriented manufacturing firms, structuring working-capital facilities, Export Finance Schemes, Letters of Credit, and Bank Guarantees.',
       'Managed a strategic 30% allocation of the unit’s portfolio, contributing to 173% year-over-year (YoY) growth in asset size during 2024–2025 while transitioning to larger-ticket corporate clients.',
       'Developed applied insight into SME and corporate financing frictions, collateral constraints, and liquidity management in an emerging-market banking system.',
     ],
@@ -213,8 +292,20 @@ export const skills: SkillGroup[] = [
   },
   {
     category: 'Data & Workflow',
-    summary: 'Macroeconomic panel construction (WDI, IMF, OECD.Stat, WGI, WUI), Git, Zotero.',
-    items: ['WDI', 'IMF', 'OECD.Stat', 'WGI', 'WUI', 'Git', 'Zotero'],
+    summary: 'Macroeconomic panel construction (WDI, IMF, OECD.Stat, WGI, WUI), Git, LaTeX, Zotero.',
+    items: ['WDI', 'IMF', 'OECD.Stat', 'WGI', 'WUI', 'Git', 'LaTeX', 'Zotero'],
+  },
+];
+
+export const workInProgress: WorkInProgressItem[] = [
+  {
+    title: 'AI, Energy Markets, and Utility Asset Pricing: Tail Connectedness and Clean-Grid Finance',
+    status: 'Work in Progress · Data Pipeline & Empirical Design',
+    year: '2026',
+    framework: 'Quantile Vector Autoregression (QVAR) & Asset-Pricing Panel',
+    dataSources: ['EIA Wholesale Power Hubs', 'SEC EDGAR', 'FRED Macro', 'Fama–French 5 + Momentum'],
+    summary:
+      'Constructing a harmonized multi-source empirical dataset linking daily equity returns across 72 tickers, wholesale electricity hub prices, macro-financial series, and SEC EDGAR firm fundamentals to study tail risk connectedness and clean-grid financing.',
   },
 ];
 
@@ -237,11 +328,12 @@ export const fellowshipsAndQualifications = [
 export const languages = [
   {
     language: 'English',
-    proficiency: 'Full professional proficiency — IELTS Academic 7.0 (L: 7.5, R: 7.0, S: 7.0, W: 6.5)',
+    proficiency:
+      'CEFR C1 · Full professional proficiency — IELTS Academic 7.0 (L: 7.5, R: 7.0, S: 7.0, W: 6.5)',
   },
   {
     language: 'German',
-    proficiency: 'Elementary proficiency',
+    proficiency: 'CEFR A1 · Elementary proficiency',
   },
   {
     language: 'Urdu / Punjabi',
@@ -251,22 +343,69 @@ export const languages = [
 
 export const appliedProjects = [
   {
-    name: 'Green Sialkot',
-    url: 'https://greensialkot.com',
+    name: 'Green Sialkot (Sialkot Eco-Innovate)',
+    url: 'https://greensialkot.com/',
     displayUrl: 'greensialkot.com',
-    role: 'Founder & Developer',
+    role: 'Founder & Project Lead',
     period: 'Jul 2026 – Present',
-    status: 'Independent Sustainability Web Prototype (In Development)',
+    status: 'Independent Non-Profit Open-Access ESG & Green Export Hub',
     summary:
-      'Developing a web-based tool to help export-oriented SMEs in Sialkot estimate operational carbon footprints and integrate third-party API-based carbon offsetting workflows.',
+      'An open-access ESG, circular economy, and green-export readiness platform tailored for Sialkot’s export manufacturing SMEs—offering interactive ESG scorecards, Pakistan Green Taxonomy screeners, Green Trade Finance modules, and operational carbon guidance.',
     context:
-      'Sialkot’s export manufacturing cluster sits at the intersection of international trade compliance and environmental vulnerability. Green Sialkot translates empirical climate-finance insights into an operational tool for SMEs preparing for emissions reporting and green credit access.',
-    focusAreas: [
-      'Operational Carbon Accounting',
-      'Export-Oriented SMEs',
-      'Third-Party Offset APIs',
-      'Trade & Sustainability Readiness',
+      'Sialkot’s primary export clusters face tightening international trade compliance (EU CBAM, EU REACH, Punjab EPA NEQS) alongside rising energy and credit costs. Green Sialkot bridges empirical sustainable finance with actionable industrial workflows so SMEs can strengthen commercial and Islamic green financing readiness.',
+    targetSectors: [
+      'Sports Goods & Activewear',
+      'Surgical & Dental Instruments',
+      'Leather Garments, Gloves & Tanneries',
     ],
+    pillars: [
+      {
+        title: 'Circular Manufacturing & Waste-to-Value',
+        detail:
+          'Material recovery playbooks for steel swarf, TPU/EVA foam trimmings, and leather scraps.',
+      },
+      {
+        title: 'Chemical & Closed-Water Compliance',
+        detail:
+          'Water-based adhesive transitions, effluent reuse, and EU REACH / Punjab EPA NEQS alignment.',
+      },
+      {
+        title: 'Clean Energy & Scope 1/2 Efficiency',
+        detail:
+          'Rooftop solar PV adoption, IE3/IE4 high-efficiency motors, and variable frequency drives (VFDs).',
+      },
+      {
+        title: 'Pakistan Green Taxonomy & Trade Finance',
+        detail:
+          'Interactive ESG scorecards, taxonomy screeners, and Green Trade Finance training modules without login barriers.',
+      },
+    ],
+    focusAreas: [
+      'Pakistan Green Taxonomy',
+      'EU CBAM & REACH Readiness',
+      'ESG Scorecards',
+      'Green Trade Finance',
+      'Scope 1 & 2 Decarbonization',
+    ],
+  },
+];
+
+export const openSourceProjects: OpenSourceProject[] = [
+  {
+    name: 'OpenKhazana',
+    repoUrl: 'https://github.com/Khashif-Finance/OpenKhazana',
+    stack: ['Python', 'PSX Market Data', 'SECP FMRs', 'Portfolio Analytics'],
+    tagline: 'Open-Source Market Intelligence Terminal & Portfolio Tracker',
+    summary:
+      'Python-based market intelligence terminal and portfolio tracker covering Pakistan Stock Exchange (PSX) equities, Pakistani mutual funds (SECP FMRs), daily-dividend funds, forex, gold, crypto, and integrated FBR tax tracking utilities.',
+  },
+  {
+    name: 'PSX Stock Prices WordPress Plugin',
+    repoUrl: 'https://github.com/Khashif-Finance/PSX-Stock-Prices-WordPress-Plugin',
+    stack: ['PHP 8.0+', 'WordPress', 'Inline SVG Sparklines', 'OpenKhazana API'],
+    tagline: 'Lightweight Pakistan Stock Exchange Market Widget & Ticker',
+    summary:
+      'Responsive WordPress plugin displaying live or delayed PSX stock prices, quote cards, market indices (KSE-100, KMI-30, KSE-30, ALLSHR, KMIALLSHR), scrolling ticker tapes, and pure inline SVG sparklines with OpenKhazana API and cloud-host fallbacks.',
   },
 ];
 

@@ -12,6 +12,10 @@ methods:
   - "DCCE-MG"
   - "Bootstrap Dumitrescu–Hurlin Causality"
   - "FDR Adjustment"
+topics:
+  - "Renewable Energy"
+  - "Policy & Governance"
+  - "OECD"
 abstract: "Examines direct, interactive, and policy-moderated drivers of renewable deployment across 34 OECD economies (2000–2020) using CS-ARDL, AMG, CCEMG, and DCCE-MG estimators with bootstrap Dumitrescu–Hurlin causality and FDR adjustment. Distinguishes aggregate financial/technological capacity from effective institutional transmission."
 bibtex: |
   @unpublished{sarfraz2026transition,

@@ -15,6 +15,7 @@ const {
   sample,
   framework,
   methods,
+  topics,
   doi,
   ssrnUrl,
   thesisNote,
@@ -23,7 +24,7 @@ const {
 } = paper.data;
 ---
 
-<article class="paper-card">
+<article class="paper-card" data-topics={topics.join('|')}>
   <div class="paper-meta">
     <span class="tag badge-accent">{status} · {year}</span>
     <span>{sample}</span>
