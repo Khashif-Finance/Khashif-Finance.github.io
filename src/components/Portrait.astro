@@ -1,0 +1,27 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { siteMeta } from '../data/profile';
+
+const candidates = ['profile.jpg', 'profile.jpeg', 'profile.png', 'profile.webp'];
+const imageDir = path.join(process.cwd(), 'public', 'images');
+const foundFile = candidates.find((file) => fs.existsSync(path.join(imageDir, file)));
+---
+
+<div class="portrait-frame">
+  {
+    foundFile ? (
+      <img
+        src={`/images/${foundFile}`}
+        alt={`Portrait of ${siteMeta.name}`}
+        class="portrait-img"
+        loading="eager"
+      />
+    ) : (
+      <div class="portrait-monogram" role="img" aria-label={`${siteMeta.name} monogram`}>
+        <span class="portrait-initials">{siteMeta.initials}</span>
+        <span class="portrait-caption">{siteMeta.location}</span>
+      </div>
+    )
+  }
+</div>

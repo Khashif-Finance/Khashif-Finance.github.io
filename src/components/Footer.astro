@@ -1,0 +1,43 @@
+---
+import { getOptionalAcademicLinks, links, siteMeta } from '../data/profile';
+
+const optionalLinks = getOptionalAcademicLinks();
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p style="margin-bottom: 0.35rem; font-weight: 500;">
+        {siteMeta.name} <span class="muted">· {siteMeta.location}</span>
+      </p>
+      <p class="footer-note">
+        Academic references available upon request. · © {year} {siteMeta.name}
+      </p>
+    </div>
+
+    <ul class="footer-links" aria-label="Profile links">
+      <li>
+        <a href={`mailto:${links.email}`}>Email</a>
+      </li>
+      <li>
+        <a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </li>
+      <li>
+        <a href={links.ssrnPreprint} target="_blank" rel="noopener noreferrer">SSRN Preprint</a>
+      </li>
+      <li>
+        <a href={links.greensialkot} target="_blank" rel="noopener noreferrer">Green Sialkot</a>
+      </li>
+      {
+        optionalLinks.map((item) => (
+          <li>
+            <a href={item.url} target="_blank" rel="noopener noreferrer">
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</footer>

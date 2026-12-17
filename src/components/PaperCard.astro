@@ -1,0 +1,82 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  paper: CollectionEntry<'research'>;
+  openAbstract?: boolean;
+  showBibtex?: boolean;
+}
+
+const { paper, openAbstract = false, showBibtex = true } = Astro.props;
+const {
+  title,
+  year,
+  status,
+  sample,
+  framework,
+  methods,
+  doi,
+  ssrnUrl,
+  thesisNote,
+  abstract,
+  bibtex,
+} = paper.data;
+---
+
+<article class="paper-card">
+  <div class="paper-meta">
+    <span class="tag badge-accent">{status} · {year}</span>
+    <span>{sample}</span>
+  </div>
+
+  <h3 class="paper-title">{title}</h3>
+
+  {
+    (framework || thesisNote) && (
+      <p class="paper-sample">
+        {framework}
+        {framework && thesisNote ? ' · ' : ''}
+        {thesisNote}
+      </p>
+    )
+  }
+
+  <ul class="tag-list" aria-label="Econometric methods">
+    {methods.map((method) => <li class="tag">{method}</li>)}
+  </ul>
+
+  <details class="paper-details" open={openAbstract}>
+    <summary>Abstract &amp; Empirical Design</summary>
+    <p class="paper-abstract">{abstract}</p>
+  </details>
+
+  {
+    (ssrnUrl || showBibtex) && (
+      <div class="paper-actions">
+        {ssrnUrl && (
+          <a href={ssrnUrl} target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+            SSRN Preprint ({doi})
+          </a>
+        )}
+        {showBibtex && (
+          <button
+            type="button"
+            class="btn btn-sm copy-bib-btn"
+            data-bibtex={bibtex.trim()}
+          >
+            Copy BibTeX
+          </button>
+        )}
+      </div>
+    )
+  }
+
+  {
+    showBibtex && (
+      <details class="paper-details">
+        <summary>BibTeX Citation</summary>
+        <pre class="bibtex-box">{bibtex.trim()}</pre>
+      </details>
+    )
+  }
+</article>

@@ -1,0 +1,151 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  bankingExperience,
+  education,
+  fellowshipsAndQualifications,
+  teachingExperience,
+} from '../data/profile';
+---
+
+<BaseLayout
+  title="Experience & Teaching"
+  description="Commercial banking, credit underwriting, university teaching, and policy fellowship experience of Khashif Sarfraz."
+>
+  <header class="page-header">
+    <div class="container">
+      <span class="eyebrow">Practice, Teaching &amp; Fellowships</span>
+      <h1>Experience &amp; Teaching</h1>
+      <p class="lead">
+        Applied experience in corporate credit appraisal, trade finance, and emerging-market
+        banking—informing empirical questions on financial intermediation, SME financing frictions,
+        and sustainable transition finance.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Commercial &amp; Corporate Banking</h2>
+      </div>
+
+      <div class="stack">
+        {
+          bankingExperience.map((exp) => (
+            <article class="entry-card">
+              <div class="entry-head">
+                <h3>{exp.role}</h3>
+                <span class="entry-period">{exp.period}</span>
+              </div>
+              <p class="entry-org">
+                {exp.organization}
+                {exp.division ? ` — ${exp.division}` : ''} · {exp.location}
+              </p>
+
+              {exp.subRoles && exp.subRoles.length > 0 && (
+                <div class="subrole-list">
+                  {exp.subRoles.map((sub) => (
+                    <span>
+                      <strong>{sub.title}</strong> ({sub.period})
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              <ul class="clean-list">
+                {exp.bullets.map((bullet) => (
+                  <li>{bullet}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Academic Teaching</h2>
+      </div>
+
+      <div class="stack">
+        {
+          teachingExperience.map((teach) => (
+            <article class="entry-card">
+              <div class="entry-head">
+                <h3>{teach.role}</h3>
+                <span class="entry-period">{teach.period}</span>
+              </div>
+              <p class="entry-org">
+                {teach.organization} · {teach.location}
+              </p>
+              <ul class="clean-list">
+                {teach.bullets.map((bullet) => (
+                  <li>{bullet}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Fellowships &amp; Professional Qualifications</h2>
+      </div>
+
+      <div class="card-grid-2">
+        {
+          fellowshipsAndQualifications.map((item) => (
+            <article class="entry-card">
+              <div class="entry-head">
+                <h3>{item.title}</h3>
+                <span class="entry-period">{item.date}</span>
+              </div>
+              <p class="entry-org">{item.issuer}</p>
+              <p class="muted" style="font-size: 0.94rem;">
+                {item.details}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Academic Training</h2>
+        <a href="/cv" class="section-link">Full CV →</a>
+      </div>
+
+      <div class="card-grid-2">
+        {
+          education.map((edu) => (
+            <article class="entry-card">
+              <div class="entry-head">
+                <h3>{edu.degree}</h3>
+                <span class="entry-period">{edu.period}</span>
+              </div>
+              <p class="entry-org">
+                {edu.institution}, {edu.location} · CGPA: {edu.cgpa}
+              </p>
+              <ul class="clean-list">
+                {edu.highlights.map((h) => (
+                  <li>{h}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

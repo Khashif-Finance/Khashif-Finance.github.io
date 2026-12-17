@@ -1,0 +1,225 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CvDownloadButton from '../components/CvDownloadButton.astro';
+import {
+  appliedProjects,
+  bankingExperience,
+  education,
+  fellowshipsAndQualifications,
+  languages,
+  links,
+  researchInterests,
+  siteMeta,
+  skills,
+  teachingExperience,
+} from '../data/profile';
+
+const papers = (await getCollection('research')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<BaseLayout
+  title="Curriculum Vitae"
+  description="Academic Curriculum Vitae of Khashif Sarfraz — MS Business Administration, Working Papers, Commercial Banking, Teaching, and Quantitative Skills."
+>
+  <header class="page-header no-print">
+    <div class="container">
+      <div
+        style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem 2rem;"
+      >
+        <div>
+          <span class="eyebrow">Academic CV</span>
+          <h1>Curriculum Vitae</h1>
+          <p class="lead">
+            Structured academic CV for PhD and research applications. Optimized for direct web
+            reading and clean PDF printing.
+          </p>
+        </div>
+        <div class="btn-row">
+          <CvDownloadButton variant="primary" onCvPage={true} />
+          <a href={`mailto:${links.email}`} class="btn">Contact via Email</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <article class="cv-sheet">
+        <div class="cv-header">
+          <div>
+            <h2 style="font-size: 2rem; margin-bottom: 0.25rem;">{siteMeta.name}</h2>
+            <p class="muted" style="margin-bottom: 0;">
+              {siteMeta.location} ·{' '}
+              <a href={`mailto:${links.email}`}>{links.email}</a> ·{' '}
+              <a href={links.linkedin} target="_blank" rel="noopener noreferrer">
+                linkedin.com/in/khashifsarfraz
+              </a>{' '}
+              · <a href={siteMeta.url}>{siteMeta.domain}</a>
+            </p>
+          </div>
+        </div>
+
+        <section class="cv-section">
+          <h3 class="cv-section-title">Research Interests</h3>
+          <p style="margin: 0;">
+            {researchInterests.map((item) => item.title).join(' · ')}
+          </p>
+        </section>
+
+        <section class="cv-section">
+          <h3 class="cv-section-title">Education</h3>
+          {
+            education.map((edu) => (
+              <div class="cv-item">
+                <div class="cv-item-top">
+                  <span class="cv-item-title">{edu.degree}</span>
+                  <span class="entry-period">{edu.period}</span>
+                </div>
+                <div class="cv-item-sub">
+                  {edu.institution}, {edu.location} · CGPA: {edu.cgpa}
+                </div>
+                <ul class="clean-list">
+                  {edu.highlights.map((h) => (
+                    <li>{h}</li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </section>
+
+        <section class="cv-section">
+          <h3 class="cv-section-title">Working Papers</h3>
+          {
+            papers.map((paper) => (
+              <div class="cv-item">
+                <div class="cv-item-top">
+                  <span class="cv-item-title">{paper.data.title}</span>
+                  <span class="entry-period">
+                    {paper.data.status}, {paper.data.year}
+                  </span>
+                </div>
+                {paper.data.doi && (
+                  <div class="cv-item-sub">
+                    SSRN preprint:{' '}
+                    <a href={paper.data.ssrnUrl} target="_blank" rel="noopener noreferrer">
+                      doi:{paper.data.doi}
+                    </a>
+                  </div>
+                )}
+                <p style="font-size: 0.93rem; color: var(--text-muted); margin: 0.25rem 0 0;">
+                  {paper.data.abstract}
+                </p>
+              </div>
+            ))
+          }
+        </section>
+
+        <section class="cv-section">
+          <h3 class="cv-section-title">Professional Experience</h3>
+          {
+            bankingExperience.map((exp) => (
+              <div class="cv-item">
+                <div class="cv-item-top">
+                  <span class="cv-item-title">{exp.role}</span>
+                  <span class="entry-period">{exp.period}</span>
+                </div>
+                <div class="cv-item-sub">
+                  {exp.organization}
+                  {exp.division ? ` — ${exp.division}` : ''}, {exp.location}
+                </div>
+                <ul class="clean-list">
+                  {exp.bullets.map((b) => (
+                    <li>{b}</li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </section>
+
+        <section class="cv-section">
+          <h3 class="cv-section-title">Teaching Experience</h3>
+          {
+            teachingExperience.map((teach) => (
+              <div class="cv-item">
+                <div class="cv-item-top">
+                  <span class="cv-item-title">{teach.role}</span>
+                  <span class="entry-period">{teach.period}</span>
+                </div>
+                <div class="cv-item-sub">
+                  {teach.organization}, {teach.location}
+                </div>
+                <ul class="clean-list">
+                  {teach.bullets.map((b) => (
+                    <li>{b}</li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </section>
+
+        <section class="cv-section">
+          <h3 class="cv-section-title">Quantitative Methods &amp; Technical Skills</h3>
+          {
+            skills.map((group) => (
+              <div class="cv-item" style="margin-bottom: 0.65rem;">
+                <strong>{group.category}:</strong>{' '}
+                <span class="muted">{group.summary}</span>
+              </div>
+            ))
+          }
+        </section>
+
+        <section class="cv-section">
+          <h3 class="cv-section-title">Applied Technical Projects</h3>
+          {
+            appliedProjects.map((project) => (
+              <div class="cv-item">
+                <div class="cv-item-top">
+                  <span class="cv-item-title">
+                    {project.name} ({project.displayUrl}) — {project.role}
+                  </span>
+                  <span class="entry-period">{project.period}</span>
+                </div>
+                <div class="cv-item-sub">{project.status}</div>
+                <ul class="clean-list">
+                  <li>{project.summary}</li>
+                </ul>
+              </div>
+            ))
+          }
+        </section>
+
+        <section class="cv-section">
+          <h3 class="cv-section-title">Fellowships, Qualifications &amp; Languages</h3>
+          <ul class="clean-list">
+            {
+              fellowshipsAndQualifications.map((f) => (
+                <li>
+                  <strong>{f.title}</strong> — {f.issuer} ({f.date}). {f.details}
+                </li>
+              ))
+            }
+            <li>
+              <strong>Languages:</strong>{' '}
+              {languages.map((l) => `${l.language}: ${l.proficiency}`).join(' · ')}
+            </li>
+          </ul>
+        </section>
+
+        <section class="cv-section">
+          <h3 class="cv-section-title">Academic References</h3>
+          <p class="muted" style="margin: 0;">
+            Academic references available upon request. Please reach out via{' '}
+            <a href={`mailto:${links.email}`}>{links.email}</a>.
+          </p>
+        </section>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

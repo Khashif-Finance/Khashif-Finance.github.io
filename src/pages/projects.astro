@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { appliedProjects, links, skills } from '../data/profile';
+
+const project = appliedProjects[0];
+const dataWorkflow = skills.find((s) => s.category === 'Data & Workflow');
+const software = skills.find((s) => s.category === 'Statistical Software');
+---
+
+<BaseLayout
+  title="Projects"
+  description="Applied technical projects and empirical data workflows by Khashif Sarfraz, including Green Sialkot."
+>
+  <header class="page-header">
+    <div class="container">
+      <span class="eyebrow">Applied Tools &amp; Empirical Workflows</span>
+      <h1>Projects</h1>
+      <p class="lead">
+        Applied technical initiatives translating sustainable-finance and export-sector research
+        into practical tooling, alongside structured econometric data pipelines.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Featured Applied Project</h2>
+      </div>
+
+      <article class="entry-card">
+        <div class="entry-head">
+          <h3>{project.name}</h3>
+          <span class="tag badge-accent">{project.period} · In Development</span>
+        </div>
+        <p class="entry-org">
+          {project.role} · {project.status}
+        </p>
+
+        <p class="measure" style="margin-bottom: 1rem;">
+          {project.summary}
+        </p>
+        <p class="measure muted" style="margin-bottom: 1.15rem; font-size: 0.95rem;">
+          {project.context}
+        </p>
+
+        <ul class="tag-list" style="margin-bottom: 1.25rem;" aria-label="Project focus areas">
+          {project.focusAreas.map((area) => <li class="tag">{area}</li>)}
+        </ul>
+
+        <div class="btn-row">
+          <a href={project.url} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Visit {project.displayUrl} →
+          </a>
+          <a href="/research" class="btn">Related Climate Finance Research</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Empirical Data &amp; Replication Stack</h2>
+      </div>
+
+      <div class="card-grid-2">
+        <article class="card">
+          <span class="eyebrow">Macroeconomic Panels</span>
+          <h3 style="margin-bottom: 0.55rem;">Cross-Country Dataset Construction</h3>
+          <p class="muted" style="font-size: 0.95rem; margin-bottom: 0.9rem;">
+            Harmonized multi-decade panels across OECD and developing economies constructed from
+            World Development Indicators (WDI), IMF, OECD.Stat, Worldwide Governance Indicators
+            (WGI), and World Uncertainty Index (WUI), maintained with Git and Zotero.
+          </p>
+          {
+            dataWorkflow && (
+              <ul class="tag-list">
+                {dataWorkflow.items.map((item) => (
+                  <li class="tag">{item}</li>
+                ))}
+              </ul>
+            )
+          }
+        </article>
+
+        <article class="card">
+          <span class="eyebrow">Replication &amp; Code</span>
+          <h3 style="margin-bottom: 0.55rem;">Econometric Estimation Scripts</h3>
+          <p class="muted" style="font-size: 0.95rem; margin-bottom: 0.9rem;">
+            Panel estimation, cross-sectional dependence diagnostics, cointegration tests, and
+            financial modeling implemented across Stata, R, Python, EViews, SPSS, and Excel.
+            Replication archives will be linked here alongside journal submissions.
+          </p>
+          {
+            software && (
+              <ul class="tag-list" style="margin-bottom: 0.9rem;">
+                {software.items.map((item) => (
+                  <li class="tag">{item}</li>
+                ))}
+              </ul>
+            )
+          }
+          {
+            links.github && (
+              <a href={links.github} target="_blank" rel="noopener noreferrer" class="section-link">
+                View GitHub repositories →
+              </a>
+            )
+          }
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

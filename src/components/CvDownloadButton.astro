@@ -1,0 +1,82 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props {
+  variant?: 'primary' | 'secondary';
+  onCvPage?: boolean;
+}
+
+const { variant = 'secondary', onCvPage = false } = Astro.props;
+const cvDir = path.join(process.cwd(), 'public', 'cv');
+const preferred = ['Khashif-Sarfraz-CV.pdf', 'CV_Khashif_Sarfraz.pdf'];
+let foundPdf = preferred.find((file) => fs.existsSync(path.join(cvDir, file)));
+if (!foundPdf && fs.existsSync(cvDir)) {
+  foundPdf = fs.readdirSync(cvDir).find((file) => file.toLowerCase().endsWith('.pdf'));
+}
+const hasPdf = Boolean(foundPdf);
+const pdfHref = foundPdf ? `/cv/${foundPdf}` : '';
+const btnClass = variant === 'primary' ? 'btn btn-primary' : 'btn';
+---
+
+{
+  hasPdf ? (
+    <a href={pdfHref} download class={btnClass}>
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <polyline points="7 10 12 15 17 10" />
+        <line x1="12" x2="12" y1="15" y2="3" />
+      </svg>
+      <span>Download CV (PDF)</span>
+    </a>
+  ) : onCvPage ? (
+    <button type="button" class={btnClass} onclick="window.print()">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <polyline points="6 9 6 2 18 2 18 9" />
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+        <rect width="12" height="8" x="6" y="14" />
+      </svg>
+      <span>Print / Save CV (PDF)</span>
+    </button>
+  ) : (
+    <a href="/cv" class={btnClass}>
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <polyline points="14 2 14 8 20 8" />
+        <line x1="16" x2="8" y1="13" y2="13" />
+        <line x1="16" x2="8" y1="17" y2="17" />
+      </svg>
+      <span>Curriculum Vitae</span>
+    </a>
+  )
+}

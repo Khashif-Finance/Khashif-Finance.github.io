@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page Not Found">
+  <section class="section">
+    <div class="container" style="padding-block: 3rem;">
+      <span class="eyebrow">404</span>
+      <h1 style="margin-bottom: 0.75rem;">Page not found</h1>
+      <p class="measure muted" style="margin-bottom: 1.5rem;">
+        The requested page could not be found on khashif.me. You can return to the homepage or
+        navigate directly to Research or Curriculum Vitae.
+      </p>
+      <div class="btn-row">
+        <a href="/" class="btn btn-primary">Home</a>
+        <a href="/research" class="btn">Research</a>
+        <a href="/cv" class="btn">Curriculum Vitae</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
