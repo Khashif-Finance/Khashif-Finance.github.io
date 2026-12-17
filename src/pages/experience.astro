@@ -118,6 +118,11 @@ import {
               <p class="muted" style="font-size: 0.94rem;">
                 {item.details}
               </p>
+              {item.relatedLink && (
+                <a href={item.relatedLink.href} class="section-link" style="margin-top: 0.75rem;">
+                  {item.relatedLink.label}
+                </a>
+              )}
             </article>
           ))
         }

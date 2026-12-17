@@ -9,7 +9,6 @@ import {
   appliedProjects,
   bankingExperience,
   editorialHighlights,
-  externalWriting,
   getAcademicProfileLinks,
   openSourceProjects,
   researchInterests,
@@ -24,7 +23,7 @@ const allNotes = (await getCollection('writing'))
   .filter((entry) => !entry.data.draft)
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
-const latestNote = allNotes[0];
+const featuredNotes = allNotes.slice(0, 2);
 const leadProject = appliedProjects[0];
 const leadOpenSource = openSourceProjects[0];
 const currentRole = bankingExperience[0];
@@ -207,34 +206,25 @@ const academicLinks = getAcademicProfileLinks();
 
       <div class="card-grid-2">
         {
-          latestNote && (
+          featuredNotes.map((note) => (
             <article class="card">
-              <span class="eyebrow">Research Note</span>
+              <span class="eyebrow">
+                {note.data.crossPostVenue ? `Essay · ${note.data.readingTime ?? 'Long Read'}` : 'Research Note'}
+              </span>
               <h3 style="margin-bottom: 0.45rem;">
-                <a href={`/writing/${latestNote.id}`} style="text-decoration: none; color: inherit;">
-                  {latestNote.data.title}
+                <a href={`/writing/${note.id}`} style="text-decoration: none; color: inherit;">
+                  {note.data.title}
                 </a>
               </h3>
               <p class="muted" style="font-size: 0.94rem;">
-                {latestNote.data.summary}
+                {note.data.summary}
               </p>
-              <a href={`/writing/${latestNote.id}`} class="section-link" style="margin-top: 0.35rem;">
-                Read note →
+              <a href={`/writing/${note.id}`} class="section-link" style="margin-top: 0.35rem;">
+                {note.data.crossPostVenue ? 'Read full essay →' : 'Read note →'}
               </a>
             </article>
-          )
+          ))
         }
-
-        <article class="card">
-          <span class="eyebrow">External Commentary</span>
-          <h3 style="margin-bottom: 0.45rem;">{externalWriting[0].title}</h3>
-          <p class="muted" style="font-size: 0.94rem;">
-            {externalWriting[0].summary}
-          </p>
-          <a href="/writing#external-commentary" class="section-link" style="margin-top: 0.35rem;">
-            View LinkedIn essays &amp; notes →
-          </a>
-        </article>
       </div>
     </div>
   </section>

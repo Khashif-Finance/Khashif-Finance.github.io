@@ -18,15 +18,15 @@ function formatDate(date: Date): string {
 
 <BaseLayout
   title="Writing & Notes"
-  description="Research notes, policy commentary, and fellowship reflections by Khashif Sarfraz."
+  description="Essays, research notes, fellowship reflections, and policy commentary by Khashif Sarfraz."
 >
   <header class="page-header">
     <div class="container">
-      <span class="eyebrow">Notes &amp; Commentary</span>
+      <span class="eyebrow">Essays, Notes &amp; Commentary</span>
       <h1>Writing &amp; Notes</h1>
       <p class="lead">
-        Research notes on sustainable finance and financial intermediation, alongside selected
-        policy commentary and fellowship reflections.
+        Long-form reflections and research notes on sustainable finance, financial intermediation,
+        and international leadership exchanges, alongside external policy commentary.
       </p>
     </div>
   </header>
@@ -34,7 +34,7 @@ function formatDate(date: Date): string {
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <h2>Research Notes</h2>
+        <h2>Essays &amp; Research Notes</h2>
       </div>
 
       <div class="stack">
@@ -53,7 +53,15 @@ function formatDate(date: Date): string {
                 </span>
               </div>
 
-              <p class="measure muted" style="margin-top: 0.5rem; margin-bottom: 0.9rem;">
+              {post.data.crossPostVenue && (
+                <p style="margin-top: 0.35rem; margin-bottom: 0;">
+                  <span class="tag badge-accent">
+                    Cross-posted from {post.data.crossPostVenue}
+                  </span>
+                </p>
+              )}
+
+              <p class="measure muted" style="margin-top: 0.6rem; margin-bottom: 0.9rem;">
                 {post.data.summary}
               </p>
 
@@ -66,7 +74,7 @@ function formatDate(date: Date): string {
                   ))}
                 </ul>
                 <a href={`/writing/${post.id}`} class="section-link">
-                  Read note →
+                  Read full piece →
                 </a>
               </div>
             </article>
@@ -76,35 +84,37 @@ function formatDate(date: Date): string {
     </div>
   </section>
 
-  <section id="external-commentary" class="section">
-    <div class="container">
-      <div class="section-head">
-        <h2>External Writing &amp; Commentary</h2>
-      </div>
+  {
+    externalWriting.length > 0 && (
+      <section id="external-commentary" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>External Writing &amp; Commentary</h2>
+          </div>
 
-      <div class="card-grid-2">
-        {
-          externalWriting.map((item) => (
-            <article class="entry-card">
-              <div class="entry-head">
-                <span class="tag badge-accent">{item.type}</span>
-                <span class="entry-period">
-                  {item.year}
-                  {item.readingTime ? ` · ${item.readingTime}` : ''}
-                </span>
-              </div>
-              <h3 style="margin-top: 0.7rem; margin-bottom: 0.45rem;">{item.title}</h3>
-              <p class="entry-org">{item.venue}</p>
-              <p class="muted" style="font-size: 0.94rem; margin-bottom: 0.9rem;">
-                {item.summary}
-              </p>
-              <a href={item.url} target="_blank" rel="noopener noreferrer" class="section-link">
-                Read on LinkedIn →
-              </a>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
+          <div class={externalWriting.length === 1 ? 'stack' : 'card-grid-2'}>
+            {externalWriting.map((item) => (
+              <article class="entry-card">
+                <div class="entry-head">
+                  <span class="tag badge-accent">{item.type}</span>
+                  <span class="entry-period">
+                    {item.year}
+                    {item.readingTime ? ` · ${item.readingTime}` : ''}
+                  </span>
+                </div>
+                <h3 style="margin-top: 0.7rem; margin-bottom: 0.45rem;">{item.title}</h3>
+                <p class="entry-org">{item.venue}</p>
+                <p class="measure muted" style="font-size: 0.94rem; margin-bottom: 0.9rem;">
+                  {item.summary}
+                </p>
+                <a href={item.url} target="_blank" rel="noopener noreferrer" class="section-link">
+                  Read on LinkedIn →
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
 </BaseLayout>

@@ -309,13 +309,25 @@ export const workInProgress: WorkInProgressItem[] = [
   },
 ];
 
-export const fellowshipsAndQualifications = [
+export interface FellowshipItem {
+  title: string;
+  issuer: string;
+  date: string;
+  details: string;
+  relatedLink?: { label: string; href: string };
+}
+
+export const fellowshipsAndQualifications: FellowshipItem[] = [
   {
     title: 'Young South Asian Leaders Initiative (YSALI) Fellow',
     issuer: 'U.S. Department of State',
     date: 'May 2026',
     details:
       'Fully funded leadership and policy exchange in Washington, D.C., and Nebraska focused on economic policy, sustainability, and institutional governance.',
+    relatedLink: {
+      label: 'Read full YSALI reflection essay →',
+      href: '/writing/ysali-experience-usa',
+    },
   },
   {
     title: 'Junior Associateship of IBP (JAIBP), Stage I',
@@ -410,16 +422,6 @@ export const openSourceProjects: OpenSourceProject[] = [
 ];
 
 export const externalWriting: ExternalWritingItem[] = [
-  {
-    title: 'A Reflection on the YSALI Experience: A Complete Story of Me in the USA',
-    venue: 'LinkedIn Article',
-    type: 'Fellowship Essay',
-    year: '2026',
-    readingTime: '12 min read',
-    summary:
-      'Reflections on participating in the U.S. Department of State’s Young South Asian Leaders Initiative across Washington, D.C. and Nebraska—examining institutional governance, entrepreneurship, and policy exchange.',
-    url: 'https://www.linkedin.com/in/khashifsarfraz/recent-activity/articles/',
-  },
   {
     title: 'Commentary on the State Bank of Pakistan’s Draft Open Banking Regulations 2026',
     venue: 'LinkedIn Post',

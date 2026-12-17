@@ -27,10 +27,18 @@ const writing = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/writing' }),
   schema: z.object({
     title: z.string(),
+    subtitle: z.string().optional(),
     date: z.coerce.date(),
     summary: z.string(),
     tags: z.array(z.string()).default([]),
+    keywords: z.array(z.string()).default([]),
     readingTime: z.string().optional(),
+    crossPostUrl: z.string().url().optional(),
+    crossPostVenue: z.string().optional(),
+    coverImage: z.string().optional(),
+    coverCaption: z.string().optional(),
+    coverWidth: z.number().int().optional(),
+    coverHeight: z.number().int().optional(),
     draft: z.boolean().default(false),
   }),
 });
